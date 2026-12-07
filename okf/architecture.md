@@ -7,7 +7,7 @@ generated: { by: claude-code, at: 2026-12-07 }
 
 # Architecture
 
-The repository has one commit (`c6651be Initial commit`). It tracks only `README.md`.
+The repository tracks only `README.md` and the `okf/` bundle; no code yet.
 It has no package manifest, source folder, scripts, or tests.
 The intended scope of the tools is not recorded anywhere in the repository. [GUESS] The name suggests a collection of command-line utilities.
 

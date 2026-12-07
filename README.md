@@ -4,7 +4,7 @@ This repository is a placeholder. It holds no source code, scripts, or tests yet
 
 ## Status
 
-- Only an initial commit exists (`c6651be Initial commit`).
+- No source code has been committed yet.
 - There is nothing to install, run, test, or configure yet.
 
 ## Project layout
