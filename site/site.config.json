@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
+  "site": {
+    "title": "cli-tools",
+    "description": "Project site for cli-tools, a planned set of command-line tools. No tool has been released yet.",
+    "url": "https://cli-tools-ae9.pages.dev",
+    "repoUrl": "https://github.com/chirag127/cli-tools"
+  },
+  "projects": [
+    {
+      "slug": "cli-tools",
+      "name": "cli-tools",
+      "type": "cli",
+      "repoUrl": "https://github.com/chirag127/cli-tools",
+      "summary": "A planned set of command-line tools. The repository holds no code yet, so there is nothing to install or run.",
+      "install": {
+        "notes": "There is nothing to install yet. This page will list install commands when the first tool is added."
+      },
+      "details": {
+        "features": [],
+        "commands": []
+      },
+      "legal": {
+        "lastUpdated": "2026-12-09",
+        "dataCollected": [],
+        "dataStored": [],
+        "dataSent": [],
+        "retention": "No data is kept, because the repository holds no code that handles data.",
+        "permissions": [],
+        "notes": "The repository holds no code yet. This policy will be updated when the first tool is added."
+      }
+    }
+  ]
+}
