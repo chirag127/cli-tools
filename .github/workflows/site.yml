@@ -1,11 +1,15 @@
+# Build the project site with chirag127/project-pages and deploy it to Cloudflare Pages.
+# The site is served at https://cli-tools-ae9.pages.dev.
 name: Deploy project site
 
 on:
   push:
     branches: [main]
     paths:
-      - site/site.config.json
+      - site/**
       - docs/**
+      - tools/**
+      - .gitmodules
       - CHANGELOG.md
       - .github/workflows/site.yml
   workflow_dispatch:
@@ -21,7 +25,8 @@ jobs:
       project-name: cli-tools
       config: site/site.config.json
       production-branch: main
-      submodules: "false"
+      # The tool pages read each tool's files from its submodule under tools/.
+      submodules: "true"
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

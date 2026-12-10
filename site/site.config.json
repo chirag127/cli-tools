@@ -1,33 +1,124 @@
 {
   "$schema": "https://raw.githubusercontent.com/chirag127/project-pages/main/schema/site.config.schema.json",
   "site": {
-    "title": "cli-tools",
-    "description": "Project site for cli-tools, a planned set of command-line tools. No tool has been released yet.",
+    "title": "CLI tools",
+    "description": "Command-line tools by chirag127: what each one does, how to install it, its commands, and what it does with your data.",
     "url": "https://cli-tools-ae9.pages.dev",
     "repoUrl": "https://github.com/chirag127/cli-tools"
   },
   "projects": [
     {
-      "slug": "cli-tools",
-      "name": "cli-tools",
+      "slug": "leak-finder",
+      "name": "leak-finder",
       "type": "cli",
-      "repoUrl": "https://github.com/chirag127/cli-tools",
-      "summary": "A planned set of command-line tools. The repository holds no code yet, so there is nothing to install or run.",
+      "repoUrl": "https://github.com/chirag127/leak-finder",
+      "summary": "A local Python CLI that reads Indian bank statement PDFs and reports money leaks: bank fees, subscriptions, price creep, dormant accounts and duplicate charges. It makes no network calls. Version 0.1.0. The main branch of its repository is empty right now; the full source is at commit 4b6d075, which this site and the install command use.",
+      "path": "tools/leak-finder",
+      "license": "MIT",
       "install": {
-        "notes": "There is nothing to install yet. This page will list install commands when the first tool is added."
+        "commands": [
+          {
+            "label": "uv",
+            "command": "uv tool install git+https://github.com/chirag127/leak-finder@4b6d075"
+          },
+          {
+            "label": "pip",
+            "command": "pip install git+https://github.com/chirag127/leak-finder@4b6d075"
+          }
+        ],
+        "notes": "leak-finder is not on PyPI. Both commands install version 0.1.0 from commit 4b6d075 of the GitHub repository. It needs Python 3.12 or later."
       },
       "details": {
-        "features": [],
-        "commands": []
+        "bin": "leak-finder",
+        "checkCommand": "leak-finder --version",
+        "requirements": ["Python 3.12 or later", "uv or pip"],
+        "features": [
+          {
+            "title": "Bank fees",
+            "description": "Finds minimum balance penalties, SMS alert fees, ATM charges, GST on charges and cheque book fees."
+          },
+          {
+            "title": "Subscriptions",
+            "description": "Finds debits to the same payee for a similar amount every month."
+          },
+          {
+            "title": "Price creep",
+            "description": "Finds recurring debits whose amount went up over time."
+          },
+          {
+            "title": "Dormant accounts",
+            "description": "Flags accounts with no activity for a set number of months and small stranded balances."
+          },
+          {
+            "title": "Duplicate charges",
+            "description": "Finds the same amount and payee debited twice within a short window."
+          },
+          {
+            "title": "Runs locally",
+            "description": "Reads the PDFs on your computer. The code has no network calls."
+          }
+        ],
+        "globalOptions": [
+          { "flag": "--version", "description": "Print the version and exit." },
+          { "flag": "--help", "description": "Show help and exit." }
+        ],
+        "commands": [
+          {
+            "name": "scan",
+            "summary": "Scan all PDFs in a folder and report money leaks.",
+            "usage": "leak-finder scan [OPTIONS] FOLDER",
+            "options": [
+              { "flag": "-p, --password TEXT", "description": "PDF password, the same for all files." },
+              { "flag": "--json", "description": "Print the full report as JSON." },
+              { "flag": "--csv", "description": "Print the report as CSV." },
+              {
+                "flag": "-o, --out PATH",
+                "description": "Write the report to a file. A .csv extension writes CSV; any other extension writes JSON."
+              },
+              {
+                "flag": "--dormancy-months INTEGER",
+                "description": "Months of inactivity before an account is flagged as dormant. Default: 6."
+              },
+              {
+                "flag": "--tiny-balance INTEGER",
+                "description": "A balance at or below this amount in INR is flagged as stranded. Default: 500."
+              }
+            ],
+            "examples": [
+              { "command": "leak-finder scan ./statements", "description": "Print a report in the terminal." },
+              { "command": "leak-finder scan ./statements --json", "description": "Print the report as JSON." },
+              { "command": "leak-finder scan ./statements --out report.csv", "description": "Also write the report to a CSV file." },
+              {
+                "command": "leak-finder scan ./statements --dormancy-months 3 --tiny-balance 1000",
+                "description": "Change the dormancy thresholds."
+              }
+            ]
+          }
+        ]
       },
       "legal": {
-        "lastUpdated": "2026-12-09",
+        "lastUpdated": "2026-12-10",
+        "contact": "https://github.com/chirag127/leak-finder/issues",
         "dataCollected": [],
-        "dataStored": [],
+        "dataStored": [
+          {
+            "data": "The report (JSON or CSV), only when you pass --out",
+            "location": "The file path you give with --out, on your computer"
+          }
+        ],
         "dataSent": [],
-        "retention": "No data is kept, because the repository holds no code that handles data.",
-        "permissions": [],
-        "notes": "The repository holds no code yet. This policy will be updated when the first tool is added."
+        "retention": "leak-finder keeps nothing between runs. It reads your PDFs in memory and prints the report. A report file exists only if you ask for one with --out, and you delete it yourself.",
+        "permissions": [
+          {
+            "name": "Read the PDF files in the folder you pass",
+            "reason": "To parse the bank statements."
+          },
+          {
+            "name": "Write the file you pass with --out",
+            "reason": "To save the report when you ask for it."
+          }
+        ],
+        "notes": "Checked against the source at commit 4b6d075 on 2026-12-10: the package imports no network library and writes only the --out file. There are no accounts, analytics or telemetry."
       }
     }
   ]

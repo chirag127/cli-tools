@@ -1,7 +1,8 @@
 ---
 okf_version: "0.3"
 title: cli-tools knowledge
-description: Durable knowledge for the cli-tools repository, a planned set of command-line tools with a project site and no tool code yet.
+description: Durable knowledge for the cli-tools umbrella repository, which nests public command-line tools as submodules and builds one project site for them.
+license: MIT
 ---
 
 # cli-tools knowledge
@@ -11,10 +12,11 @@ The always-loaded summary is `../AGENTS.md`.
 
 - Keep this index lean; link focused notes for verified facts, decisions, gotchas, and reproducible checks.
 - Keep source context and uncertainty with each note; never store secrets or full transcripts.
-- Preserve existing notes and link historical documentation rather than moving or deleting them.
+- Update or delete stale notes in place. Do not mark notes deprecated and do not create `log.md`; Git holds history.
 - Shared workspace guidance and cross-repository navigation live in the parent workspace OKF index.
 
 ## Topics
 
-- [architecture](architecture.md): repository layout and the project-site deploy.
-- [commands](commands.md): available commands and checks.
+- [architecture](architecture.md): repository layout, submodules and the project-site deploy.
+- [commands](commands.md): checks, the local site build and the tool tests.
+- [decisions](decisions.md): which tools are nested here and why.
