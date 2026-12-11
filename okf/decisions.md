@@ -20,3 +20,17 @@ verified: 2026-12-10
   repo. life-cli belongs in the workspace as a private submodule instead.
 - Other public CLI repos (for example `chirag127/ndns`) may be added
   later with the steps in `../README.md`.
+
+## 2026-12-11: site on Next.js 16 + Fumadocs
+
+- The owner decided to move all umbrella sites from Astro Starlight
+  (built by `chirag127/project-pages`) to Next.js + Fumadocs (grill round
+  16, n4; build order in round 21).
+- `site/` copies the finished agent-plugins umbrella site and its page
+  generator (cli template). Features in `site.config.json` may be strings
+  or `{ title, description }` objects; `globalOptions` and `checkCommand`
+  also render.
+- The shell is `@chirag127/layout` 0.2.0 (vendored tarball): collapsible
+  sidebar that peeks on hover, settings gear, reduced-motion aware.
+- Hosting stays the existing Cloudflare Pages project `cli-tools`
+  (`https://cli-tools-ae9.pages.dev`), and every old URL keeps its path.

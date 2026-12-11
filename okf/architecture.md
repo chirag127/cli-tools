@@ -1,27 +1,33 @@
 ---
 type: Architecture
-description: cli-tools is an umbrella repo; each tool is a submodule under tools/, and site/site.config.json drives one Cloudflare Pages project site.
+description: cli-tools is an umbrella repo; each tool is a submodule under tools/, and site/ is a Next.js 16 static export with Fumadocs content deployed to one Cloudflare Pages project.
 tags: [cli-tools, architecture, site, submodules]
-generated: { by: claude-code, at: 2026-12-10 }
-verified: 2026-12-10
+generated: { by: claude-code, at: 2026-12-11 }
+verified: 2026-12-11
 ---
 
 # Architecture
 
-Tracked files (2026-12-10):
+Tracked files (2026-12-11):
 
 - `README.md`, `AGENTS.md`, `LICENSE` (MIT), `okf/`.
 - `.gitmodules` and `tools/leak-finder`: submodule
   `https://github.com/chirag127/leak-finder.git`, pinned to commit
   `4b6d075` ("docs: comprehensive README + topics", 2026-08-13).
-- `site/site.config.json`: data for the project site. It follows the
-  schema in `chirag127/project-pages` and lists one project,
-  `leak-finder` (`type: cli`, `path: tools/leak-finder`).
-- `.github/workflows/site.yml`: calls the reusable workflow
-  `chirag127/project-pages/.github/workflows/deploy-site.yml@main` with
-  `project-name: cli-tools`, `production-branch: main`,
-  `submodules: "true"`.
-- `.gitignore`: ignores `site/dist` and `.wrangler/` (local build output).
+- `site/`: the project site, same pattern as the agent-plugins umbrella
+  site (Next.js 16 static export, Fumadocs MDX, `@chirag127/layout` shell
+  from `site/vendor/chirag127-layout-0.2.0.tgz`, Tailwind 4, Pagefind).
+  - `site/site.config.json`: one project, `leak-finder` (`type: cli`,
+    `path: tools/leak-finder`). Same schema as `chirag127/project-pages`.
+  - `site/scripts/prepare.ts` and `site/scripts/lib/`: build-time page
+    generation (port of the project-pages cli template). It writes
+    `content/docs/**.mdx`, `lib/generated/site.json` and the files in
+    `public/` (sitemap, robots, `llms*.txt`). All of it is gitignored.
+  - `site/app/`: home, `/projects/`, `/compare/`, `/changelog/` and the
+    catch-all doc route `[...slug]`.
+- `.github/workflows/site.yml`: checks, builds and deploys `site/out` to
+  the Cloudflare Pages project `cli-tools`.
+- `.gitignore`: ignores `site/dist` and `.wrangler/` (old local output).
 
 ## leak-finder pin
 
@@ -37,8 +43,11 @@ and change the install commands to the plain repo URL.
 
 ## Site
 
-The page build lives in `project-pages`, not here. The site URL is
-`https://cli-tools-ae9.pages.dev`. Its pages for each tool sit under
-`/<slug>/` (home, install, commands, docs, changelog, privacy, terms).
+The site URL is `https://cli-tools-ae9.pages.dev`. Every URL of the old
+Starlight site still works (each page is a folder with `index.html`):
+`/`, `/projects/`, `/compare/`, `/changelog/` and, for each tool,
+`/<slug>/` plus `install`, `commands`, `docs`, `features`, `usage`,
+`configuration`, `changelog`, `privacy`, `terms`, `source` and `support`.
+`site/tests/content.test.ts` checks that list.
 
 Remote: `https://github.com/chirag127/cli-tools.git`, branch `main`.

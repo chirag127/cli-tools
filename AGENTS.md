@@ -9,37 +9,51 @@ describes all of them.
 - `README.md`: repo overview and tool table.
 - `tools/leak-finder`: submodule `chirag127/leak-finder`, pinned to
   `4b6d075` (its `main` is empty; that commit has the full source).
-- `site/site.config.json`: content for the combined project site
-  (Cloudflare Pages, `https://cli-tools-ae9.pages.dev`).
-- `.github/workflows/site.yml`: deploys the site through the reusable
-  workflow `chirag127/project-pages/.github/workflows/deploy-site.yml@main`
-  with `submodules: "true"`.
+- `site/`: the project site. Next.js 16 static export, Fumadocs MDX and the
+  `@chirag127/layout` shell (vendored tarball), same pattern as the
+  agent-plugins umbrella site. Served on Cloudflare Pages at
+  `https://cli-tools-ae9.pages.dev`.
+  - `site/site.config.json`: tools, commands, privacy and terms data.
+  - `site/scripts/prepare.ts`: generates the MDX pages, sitemap and
+    `llms.txt` (gitignored output).
+- `.github/workflows/site.yml`: checks, builds and deploys `site/out` to
+  the Pages project `cli-tools`.
 - `okf/`: knowledge bundle (OKF v0.3). Start at `okf/index.md`.
 
 ## Commands
 
-There is no package manifest at the root. Checks:
+Run `git submodule update --init` first. Site commands run in `site/`
+(pnpm 12.28.0, Node.js 24.2 or later):
 
 | Job | Command |
 | --- | --- |
-| Config check | `node -e "JSON.parse(require('fs').readFileSync('site/site.config.json','utf8'));console.log('ok')"` |
-| Site build (from a project-pages checkout) | `node bin/build-site.ts --repo ../cli-tools --config ../cli-tools/site/site.config.json --out <tmp dir> --strict-links` |
+| Install | `pnpm install --frozen-lockfile` |
+| Typecheck | `pnpm typecheck` |
+| Lint | `pnpm lint` |
+| Test | `pnpm test` |
+| Build | `pnpm build` |
+| JS budget | `pnpm check:budget` |
+| Preview | `pnpm preview` |
 | leak-finder tests (in `tools/leak-finder`) | `uv run --isolated --python 3.12 --extra dev python -m pytest -q` |
 
 Healthy output:
 
 ```text
-ok
-Built 1 projects, ... project pages, into ...
-48 passed
+pnpm lint      Checked N files in ...ms. No fixes applied.
+pnpm test      Tests  N passed (N)
+pnpm build     postbuild: N routes present, 404.html and Pagefind present, ...
+leak-finder    48 passed
 ```
+
+`pnpm install` can take many minutes on this machine when other sessions
+run installs and builds at the same time. It is slow, not stuck: run it in
+the background with `--reporter=append-only` and a log file.
 
 Use `python -m pytest`, not `pytest`: on this Windows machine the
 `pytest.exe` shim fails with "Access is denied".
 
 Site deploy runs in CI only: a push to `main` that touches `site/**`,
-`docs/**`, `tools/**`, `.gitmodules`, `CHANGELOG.md` or the workflow, or a
-manual `workflow_dispatch`.
+`tools/**`, `.gitmodules` or the workflow, or a manual `workflow_dispatch`.
 
 ## Constraints
 
@@ -50,7 +64,8 @@ manual `workflow_dispatch`.
   a submodule of this repo.
 - Default branch is `main`. Branches exist only while a PR is open.
 - Commit identity: `76880977+chirag127@users.noreply.github.com`.
-- `site/dist/` and `.wrangler/` are local build output and stay ignored.
+- Build output (`site/out`, `site/.next`, generated content) and
+  `.wrangler/` stay ignored.
 - Site secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live only
   in GitHub Actions secrets.
 - Keep the site config, README and OKF notes in sync when a tool is added.

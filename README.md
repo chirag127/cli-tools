@@ -1,6 +1,6 @@
 # cli-tools
 
-The umbrella repository for command-line tools by chirag127. It holds one combined project site, built with [project-pages](https://github.com/chirag127/project-pages) and the default Astro Starlight look.
+The umbrella repository for command-line tools by chirag127. It holds one combined project site, built with Next.js 16 (static export), Fumadocs content and the oriz-kit site shell.
 
 Site: <https://cli-tools-ae9.pages.dev>
 
@@ -23,21 +23,28 @@ leak-finder --version
 
 ## Layout
 
-- `site/site.config.json`: tools, summaries, commands, privacy and terms data.
+- `site/`: the project site (Next.js 16 static export, Fumadocs MDX, `@chirag127/layout` shell).
+  - `site/site.config.json`: tools, summaries, commands, privacy and terms data.
+  - `site/scripts/prepare.ts`: writes the MDX pages, sitemap and `llms.txt` from the config and the submodules.
 - `tools/`: the tool repositories as submodules.
-- `.github/workflows/site.yml`: builds and deploys the site to Cloudflare Pages.
+- `.github/workflows/site.yml`: checks, builds and deploys the site to Cloudflare Pages.
 - `okf/`: the OKF knowledge bundle. Start at `okf/index.md`.
 
 ## Build the site locally
 
-From a checkout of project-pages next to this repository:
+Needs Node.js 24.2 or later and pnpm 12.
 
 ```sh
-git -C ../cli-tools submodule update --init
-node bin/build-site.ts --repo ../cli-tools --config ../cli-tools/site/site.config.json --out dist --strict-links
+git submodule update --init
+cd site
+pnpm install --frozen-lockfile
+pnpm typecheck && pnpm lint && pnpm test
+pnpm build
+pnpm check:budget
+pnpm preview
 ```
 
-Healthy output ends with `Built 1 projects, ... project pages`.
+`pnpm build` ends with a `postbuild:` line that lists the routes and the file count.
 
 ## Add a tool
 
