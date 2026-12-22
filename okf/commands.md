@@ -1,9 +1,10 @@
 ---
 type: Reference
+title: CLI tools commands
 description: Checks for cli-tools - site install, typecheck, lint, test, build, JS budget and preview in site/, plus the leak-finder test suite.
 tags: [cli-tools, commands, ci]
-generated: { by: claude-code, at: 2026-12-11 }
-verified: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+x-legacy-verification-date: "2026-12-11"
 ---
 
 # Commands

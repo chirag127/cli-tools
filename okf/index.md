@@ -15,6 +15,14 @@ The always-loaded summary is `../AGENTS.md`.
 - Update or delete stale notes in place. Do not mark notes deprecated and do not create `log.md`; Git holds history.
 - Shared workspace guidance and cross-repository navigation live in the parent workspace OKF index.
 
+## Child repositories
+
+- [leak-finder](../tools/leak-finder/okf/index.md): local bank-statement analysis, commands, and privacy boundaries.
+
+The umbrella owns the shared project site and catalog. Child repositories own their
+implementation and knowledge. When publication is requested, commit and push child
+changes before updating the umbrella gitlink.
+
 ## Topics
 
 - [architecture](architecture.md): repository layout, submodules and the project-site deploy.

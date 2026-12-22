@@ -1,9 +1,10 @@
 ---
-type: Decision
+type: Policy
+title: CLI tools decisions
 description: Which command-line tools are nested in cli-tools and why life-cli is not.
 tags: [cli-tools, decisions, submodules, privacy]
-generated: { by: claude-code, at: 2026-12-10 }
-verified: 2026-12-10
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+x-legacy-verification-date: "2026-12-10"
 ---
 
 # Decisions

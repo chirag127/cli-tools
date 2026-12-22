@@ -1,9 +1,10 @@
 ---
 type: Architecture
+title: CLI tools architecture
 description: cli-tools is an umbrella repo; each tool is a submodule under tools/, and site/ is a Next.js 16 static export with Fumadocs content deployed to one Cloudflare Pages project.
 tags: [cli-tools, architecture, site, submodules]
-generated: { by: claude-code, at: 2026-12-11 }
-verified: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
+x-legacy-verification-date: "2026-12-11"
 ---
 
 # Architecture

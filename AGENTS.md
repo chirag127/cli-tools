@@ -4,6 +4,10 @@ Umbrella repo for command-line tools. It holds no tool code of its own.
 Each tool is a submodule under `tools/`, and one combined project site
 describes all of them.
 
+Read [repository knowledge](./okf/index.md) and [workspace rules](C:/ws/AGENTS.md).
+Each tool owns its leaf bundle. When publication is requested, commit and push
+child changes before updating the umbrella gitlink.
+
 ## Layout
 
 - `README.md`: repo overview and tool table.
