@@ -12,7 +12,7 @@ The always-loaded summary is `../AGENTS.md`.
 
 - Keep this index lean; link focused notes for verified facts, decisions, gotchas, and reproducible checks.
 - Keep source context and uncertainty with each note; never store secrets or full transcripts.
-- Update or delete stale notes in place. Do not mark notes deprecated and do not create `log.md`; Git holds history.
+- Update supported facts in place. Preserve provenance and verification history; use OKF deprecation with a successor when retiring or moving a concept. Never create or append to `log.md`.
 - Shared workspace guidance and cross-repository navigation live in the parent workspace OKF index.
 
 ## Child repositories

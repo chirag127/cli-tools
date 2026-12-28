@@ -66,7 +66,10 @@ Site deploy runs in CI only: a push to `main` that touches `site/**`,
   each push.
 - Only public tools go here. `chirag127/life-cli` is private and is not
   a submodule of this repo.
-- Default branch is `main`. Branches exist only while a PR is open.
+- Default branch is `main`; keep its history linear. Short-lived PR-topic
+  branches may prepare a PR before it is open. This permission does not authorize
+  automatic commits, pushes, worktrees, PR publication, or deployments. Do not
+  switch a shared checkout with unrelated work or another active owner.
 - Commit identity: `76880977+chirag127@users.noreply.github.com`.
 - Build output (`site/out`, `site/.next`, generated content) and
   `.wrangler/` stay ignored.
@@ -77,5 +80,4 @@ Site deploy runs in CI only: a push to `main` that touches `site/**`,
 ## Knowledge
 
 - Read `okf/index.md` first (architecture, commands, decisions).
-- Follow OKF v0.3. Update or delete stale notes in place; never mark them
-  deprecated and never create `log.md`.
+- Follow OKF v0.3. Update supported facts in place. Preserve provenance and verification history; use OKF deprecation with a successor when retiring or moving a concept. Never create or append to `log.md`.
