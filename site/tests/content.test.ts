@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderPrivacy, renderTerms } from '../scripts/lib/legal.ts';
 import { esc, mdToMdx, stripStarlightImports } from '../scripts/lib/text.ts';
@@ -43,6 +45,29 @@ describe('site content', () => {
 
   it('has no duplicate routes', () => {
     expect(new Set(site.routes).size).toBe(site.routes.length);
+  });
+});
+
+describe('stagnant file review', () => {
+  const repoRoot = resolve(import.meta.dirname, '..', '..');
+
+  it('covers standard build/output ignores in root .gitignore', () => {
+    const gitignore = readFileSync(join(repoRoot, '.gitignore'), 'utf8');
+    for (const pattern of ['node_modules/', '.next/', 'out/', 'dist/', '*.log', '.DS_Store']) {
+      expect(gitignore).toContain(pattern);
+    }
+  });
+
+  it('uses a recent legal lastUpdated date in site.config.json', () => {
+    const config = JSON.parse(readFileSync(join(repoRoot, 'site', 'site.config.json'), 'utf8'));
+    const updated = config.projects[0].legal.lastUpdated;
+    const days = (Date.now() - new Date(updated).getTime()) / (1000 * 60 * 60 * 24);
+    expect(days).toBeLessThan(7);
+  });
+
+  it('does not reference a stale workspace path in AGENTS.md', () => {
+    const agents = readFileSync(join(repoRoot, 'AGENTS.md'), 'utf8');
+    expect(agents).not.toContain('C:/ws/');
   });
 });
 
