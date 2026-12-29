@@ -42,7 +42,12 @@ export function Shell({ nav, titles, siteName, repoUrl, children }: ShellProps) 
   const year = new Date().getFullYear();
   return (
     <OrizPageFrame
-      header={{ name: siteName, homeHref: '/', brandIcon: BRAND_ICON, search: { placeholder: 'Search the docs...' } }}
+      header={{
+        name: siteName,
+        homeHref: '/',
+        brandIcon: BRAND_ICON,
+        search: { bundlePath: '/pagefind/', placeholder: 'Search the docs...' },
+      }}
       sidebar={nav}
       currentPath={pathname}
       beforeContent={<OrizBreadcrumbs items={crumbsFor(pathname, titles)} linkComponent={Link} />}
